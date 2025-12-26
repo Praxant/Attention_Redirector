@@ -14,7 +14,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         showStreak(request.label, request.seconds);
     }
 });
-
+//
 
 function showBlocker() {
     document.getElementById('focus-blocker')?.remove();
