@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Attention Redirector - Test Harness</title>
+  <style>
+    body { font-family: system-ui, Arial; padding: 20px; }
+    button { margin: 6px 6px 6px 0; }
+    pre { background: #f6f8fa; padding: 12px; border-radius: 6px; max-height: 300px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h3>Test Harness</h3>
+  <p>Use these buttons to exercise background/content flows.</p>
+  <!-- Force overlay removed: UI no longer triggers background 'force_show_blocker' -->
+  <button id="classifyWork">Simulate classify: Work</button>
+  <button id="classifyDistraction">Simulate classify: Distraction</button>
+  <button id="export">Export events (download)</button>
+  <button id="refresh">Refresh events</button>
+
+  <h4>Stored events</h4>
+  <pre id="events">(loading...)</pre>
+
+  <script>
+    function refreshEvents() {
+      chrome.storage.local.get(['events'], (data) => {
+        const ev = data.events || [];
+        document.getElementById('events').innerText = JSON.stringify(ev, null, 2);
+      });
+    }
+
+    // force overlay button removed
+
+    document.getElementById('classifyWork').addEventListener('click', () => {
+      chrome.runtime.sendMessage({ type: 'tab_classified', label: 'work', url: location.href });
+      setTimeout(refreshEvents, 300);
+    });
+
+    document.getElementById('classifyDistraction').addEventListener('click', () => {
+      chrome.runtime.sendMessage({ type: 'tab_classified', label: 'distraction', url: location.href });
+      setTimeout(refreshEvents, 300);
+    });
+
+    document.getElementById('export').addEventListener('click', () => {
+      chrome.runtime.sendMessage({ action: 'export_events' });
+    });
+
+    document.getElementById('refresh').addEventListener('click', refreshEvents);
+
+    refreshEvents();
+
+    // auto-refresh periodically to see updates
+    setInterval(refreshEvents, 2000);
+  </script>
+</body>
+</html>

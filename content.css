@@ -1,0 +1,43 @@
+#focus-blocker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2,6,23,0.6);
+    z-index: 999999999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card */
+#focus-blocker .focus-box {
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    max-width: 380px;
+    width: calc(100% - 40px);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.35);
+    font-family: Inter, system-ui, Arial;
+}
+
+#focus-blocker .focus-header{ display:flex; align-items:center; justify-content:space-between }
+#focus-blocker .focus-title{ font-size:18px; font-weight:600; color:#0f172a }
+#focus-blocker .focus-body{ margin:10px 0 14px 0; color:#374151 }
+
+/* Actions */
+#focus-blocker .focus-actions{ display:flex; gap:10px }
+.btn{ padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:600 }
+.btn-work{ background:linear-gradient(90deg,#34d399,#10b981); color:#042617 }
+.btn-distract{ background:linear-gradient(90deg,#ff9a9e,#ff6b6b); color:#3b0a0a }
+
+.focus-note{ margin-top:10px; font-size:12px; color:#6b7280 }
+
+/* Streak counter */
+#streak-counter { position: fixed; top: 12px; right: 12px; z-index: 9999999999; color: white; padding: 8px 12px; border-radius: 10px; font-weight:700; font-family: Inter, system-ui, Arial; box-shadow: 0 8px 20px rgba(2,6,23,0.25) }
+.streak.work{ background: linear-gradient(90deg,#34d399,#10b981); color: #032614 }
+.streak.distraction{ background: linear-gradient(90deg,#ff9a9e,#ff6b6b); color: #3b0a0a }
+
+
